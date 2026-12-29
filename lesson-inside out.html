@@ -1,0 +1,466 @@
+<!doctype html><html lang="zh-Hant"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>《腦筋急轉彎》國文教學資源包</title>
+  <style>
+    :root{
+      --bg:#fff8fc;--bg2:#f8f2ff;--card:#ffffff;--ink:#4b4154;--muted:#7d7188;
+      --pink:#ff86b7;--pink-deep:#ff5ea1;--lav:#b78dff;--lav-deep:#8e69e8;
+      --soft:#ffeaf4;--soft2:#f3edff;--line:#ecdaf6;--gold:#c79a56;
+      --shadow:0 12px 30px rgba(155, 112, 185, .14);--radius:24px;--radius-sm:16px;--maxw:1180px;
+    }
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;padding:0;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;
+      background:radial-gradient(circle at top left, #fff0f7 0%, transparent 28%), radial-gradient(circle at top right, #f3ecff 0%, transparent 28%), linear-gradient(180deg, var(--bg), var(--bg2));
+      color:var(--ink);line-height:1.8;
+    }
+    a{color:var(--lav-deep);text-decoration:none}a:hover{text-decoration:underline}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:28px 18px 80px;}
+    .topbar{margin-bottom:18px;}
+    .back-link{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--lav-deep);font-weight:700;font-size:14px;transition:0.2s;}
+    .back-link:hover{background:var(--soft2);text-decoration:none;}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(135deg, rgba(255,255,255,.96), rgba(255,240,248,.92) 50%, rgba(243,237,255,.94));border:1px solid #f0dcec;border-radius:32px;box-shadow:var(--shadow);padding:34px 28px 30px;margin-bottom:24px;}
+    .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(8px);opacity:.45;}
+    .hero::before{width:180px;height:180px;background:#ffd9e9;right:-40px;top:-50px;}
+    .hero::after{width:180px;height:180px;background:#e7dcff;left:-40px;bottom:-60px;}
+    .eyebrow{display:inline-block;margin-bottom:12px;padding:7px 12px;border-radius:999px;background:linear-gradient(90deg, #ffe8f2, #f2ebff);color:var(--pink-deep);font-size:13px;font-weight:800;letter-spacing:.5px;}
+    h1{margin:0 0 10px;font-size:clamp(30px,4vw,42px);line-height:1.22;color:#5d436b;position:relative;z-index:1;}
+    .hero-desc{margin:0;font-size:16px;color:var(--muted);max-width:900px;position:relative;z-index:1;}
+    .badge-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;position:relative;z-index:1;}
+    .badge{padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;background:var(--soft);color:var(--pink-deep);border:1px solid #ffd4e5;}
+    
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;}
+    .card{background:var(--card);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);border:1px solid var(--line);}
+    .span-4{grid-column:span 4;}
+    .span-6{grid-column:span 6;}
+    .span-8{grid-column:span 8;}
+    .span-12{grid-column:span 12;}
+    
+    h2{font-size:20px;color:#5d436b;margin:0 0 20px;display:flex;align-items:center;gap:8px;}
+    h2::before{content:"";display:block;width:6px;height:20px;background:var(--pink);border-radius:4px;}
+    h3{font-size:18px;color:var(--ink);margin:16px 0 8px;}
+    
+    .kv{display:flex;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--line);}
+    .kv b{min-width:100px;color:var(--lav-deep);}
+    .mini-list{list-style:none;padding:0;margin:0 0 16px;}
+    .mini-list li{position:relative;padding-left:20px;margin-bottom:8px;}
+    .mini-list li::before{content:"•";position:absolute;left:0;color:var(--pink);font-weight:bold;}
+    .callout{background:var(--soft2);padding:16px;border-radius:var(--radius-sm);border-left:4px solid var(--lav);font-weight:bold;color:var(--lav-deep);}
+    
+    .symbol-wrap{display:flex;flex-wrap:wrap;gap:16px;}
+    .symbol{background:var(--bg);padding:12px 16px;border-radius:var(--radius-sm);border:1px solid var(--line);flex:1 1 30%;}
+    .symbol strong{display:block;color:var(--pink-deep);margin-bottom:4px;font-size:16px;}
+    
+    .lesson-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:16px;}
+    .lesson-box{background:var(--bg2);padding:20px;border-radius:var(--radius-sm);border:1px solid var(--line);}
+    .lesson-box h4{margin:0 0 10px;color:var(--lav-deep);}
+    
+    .tabs-nav{display:flex;gap:10px;margin-bottom:20px;overflow-x:auto;padding-bottom:5px;}
+    .tab-btn{border:none;background:var(--bg);color:var(--muted);padding:10px 20px;border-radius:999px;font-weight:bold;cursor:pointer;border:1px solid var(--line);white-space:nowrap;transition:0.3s;}
+    .tab-btn.active{background:var(--pink);color:#fff;border-color:var(--pink);}
+    .tab-panel{display:none;}
+    .tab-panel.active{display:block;}
+    
+    .clean-list{padding-left:20px;margin:0;}
+    .clean-list li{margin-bottom:12px;}
+    .writing-box{background:var(--soft);border:1px dashed var(--pink);padding:16px;border-radius:var(--radius-sm);margin-top:16px;}
+    
+    .quote{margin:0;padding:20px;background:var(--bg2);border-left:4px solid var(--lav);border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-style:italic;color:#6b5d77;}
+    
+    .resource-list{display:flex;flex-direction:column;gap:12px;}
+    .resource-item{display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--line);}
+    .resource-item::before{content:"📄";font-size:20px;}
+    
+    .video-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:16px;}
+    .video-card{background:var(--bg);border-radius:var(--radius-sm);padding:16px;border:1px solid var(--line);text-align:center;}
+    .video-card a{display:inline-block;margin-top:12px;padding:8px 16px;background:var(--lav);color:#fff;border-radius:999px;font-size:14px;font-weight:bold;}
+    .video-card a:hover{background:var(--lav-deep);text-decoration:none;}
+    
+    .pill-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+    .pill{background:var(--line);color:var(--ink);padding:6px 12px;border-radius:999px;font-size:14px;}
+    
+    @media(max-width:768px){
+      .span-4, .span-6, .span-8{grid-column:span 12;}
+      .tabs-nav{padding-bottom:10px;}
+    }
+  </style></head><body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="index.html" class="back-link">← 回到單元總覽</a>
+    </div>
+    
+    <div class="hero">
+      <span class="eyebrow">情緒思辨 × 成長與失落 × 跨媒介閱讀</span>
+      <h1>《腦筋急轉彎》國文教學資源包</h1>
+      <p class="hero-desc">長大之後，我們總試圖把自己活成一顆純粹金黃的記憶球，以為把「憂憂」關在門外，生活就能風和日麗。透過皮克斯經典動畫《腦筋急轉彎》，帶領學生走進心靈控制台，看見悲傷的療癒力量，學會擁抱每一顆藍黃交織的成長印記。</p>
+      <div class="badge-row">
+        <span class="badge">國寫情意與知性雙向</span>
+        <span class="badge">情緒覺察與同理思辨</span>
+        <span class="badge">國中至高中六階適性教案</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- 一、課程定位與核心理念 -->
+      <div class="card span-8">
+        <h2>一、課程定位與核心理念</h2>
+        <div class="kv">
+          <b>課程名稱</b>
+          <div>心靈島嶼的重建工程——從《腦筋急轉彎》看情緒接納與成長思辨</div>
+        </div>
+        <div class="kv">
+          <b>建議時數</b>
+          <div>2 節課（共 100 分鐘，可依年段彈性調整寫作實作時間）</div>
+        </div>
+        <div class="kv">
+          <b>核心能力</b>
+          <div>情緒覺察與同理思辨、象徵意象解讀、跨媒介文本比較、國寫「情意抒發」與「知性統整」雙向寫作能力。</div>
+        </div>
+        <div class="kv" style="border-bottom:none;margin-bottom:0;padding-bottom:0;">
+          <b>課程目標</b>
+          <div>透過電影將抽象心理活動具象化的敘事手法，引導學生破除「唯有快樂才是正向情緒」的迷思，理解「悲傷」在成長、失落與人際連結中的療癒功能，並轉化為國文寫作中細膩的生命書寫素材。</div>
+        </div>
+      </div>
+
+      <!-- 二、官方劇情可用重點 -->
+      <div class="card span-4">
+        <h2>二、官方劇情可用重點</h2>
+        <ul class="mini-list">
+          <li><strong>搬家與失落感：</strong>11歲的萊莉舉家搬到舊金山，熟悉的冰球、好友與家鄉消失，引發內在秩序劇烈震盪。</li>
+          <li><strong>樂樂與憂憂失蹤：</strong>核心記憶球被吸入長期記憶區，象徵純粹快樂的樂樂與總被邊緣化的憂憂展開心靈迷宮冒險。</li>
+          <li><strong>個性島嶼崩塌：</strong>家庭、友誼、誠實等島嶼接連坍塌，隱喻青少年面對環境劇變時，舊有自我認同的瓦解。</li>
+          <li><strong>冰棒犧牲與雙色記憶：</strong>童年幻想朋友冰棒自我犧牲成全樂樂；最終誕生兼具快樂與悲傷的「藍黃核心記憶球」。</li>
+        </ul>
+        <div class="callout">
+          💡 課堂導入句：「如果快樂是人生唯一的標準答案，那麼眼淚存在的意義究竟是什麼？」
+        </div>
+      </div>
+
+      <!-- 三、主題關鍵字與象徵物 -->
+      <div class="card span-12">
+        <h2>三、主題關鍵字與象徵物</h2>
+        <div class="symbol-wrap">
+          <div class="symbol">
+            <strong>🧠 大腦總部控制台（心靈主體性）</strong>
+            象徵人類意識的決策中心。從單一情緒（樂樂）獨大，到五種情緒共同協作，隱喻心智成熟的過程在於「整合」而非「壓抑」。
+          </div>
+          <div class="symbol">
+            <strong>🔮 核心記憶球（生命經驗的淬鍊）</strong>
+            儲存人生最關鍵時刻的結晶。從單一純色（金黃快樂）轉變為「藍黃交織」，象徵成長後的成熟記憶往往伴隨著甜蜜與哀愁。
+          </div>
+          <div class="symbol">
+            <strong>🏝️ 個性島嶼（自我認同的支柱）</strong>
+            家庭、友誼、誠實、搞怪與冰球島，構築了一個人的精神版圖。島嶼的崩塌與重建，代表成長必經的破繭與重塑陣痛。
+          </div>
+          <div class="symbol">
+            <strong>🐘 幻想朋友冰棒（純真童年的告別）</strong>
+            由棉花糖與各種動物拼湊而成的童年玩伴，他在遺忘深淵推樂樂一把並揮發消失，象徵告別稚嫩、走向青春期的溫柔代價。
+          </div>
+          <div class="symbol">
+            <strong>🌑 遺忘深淵（潛意識與時間的篩選）</strong>
+            褪色記憶最終化為塵埃的谷底，提醒我們「遺忘」並非無情，而是大腦為了騰出空間容納新生命的自然代謝。
+          </div>
+          <div class="symbol">
+            <strong>💧 憂憂的眼淚（共情與療癒的橋樑）</strong>
+            常被視為負累的藍色眼淚，卻能安撫失去火箭的冰棒，最終也融化了萊莉父母的堅強防線，證明脆弱是人與人最真實的連結。
+          </div>
+        </div>
+      </div>
+
+      <!-- 四、課堂流程建議（100 分鐘） -->
+      <div class="card span-12">
+        <h2>四、課堂流程建議（100 分鐘）</h2>
+        <div class="lesson-grid">
+          <div class="lesson-box">
+            <h4>0-15 分｜暖身與情境導入</h4>
+            進行「情緒調色盤」小活動，請學生寫下最近一次想哭卻忍住的經驗，並以《腦筋急轉彎》經典片段（冰棒哭泣、樂樂與憂憂對話）破題，提出課堂導入句。
+          </div>
+          <div class="lesson-box">
+            <h4>15-40 分｜文本分析與象徵解碼</h4>
+            解析片中「控制台、核心記憶球、個性島嶼、遺忘深淵」四大意象，探討為何樂樂越想控制局面，萊莉的內心卻越走向麻木（控制台變灰）。
+          </div>
+          <div class="lesson-box">
+            <h4>40-60 分｜小組討論與思辨碰撞</h4>
+            分組討論「如果可以一鍵刪除『悲傷』與『恐懼』，你願意嗎？」引導學生從演化學、心理學與人際互動角度辯證負面情緒的生存價值。
+          </div>
+          <div class="lesson-box">
+            <h4>60-80 分｜跨文本連結與古典對話</h4>
+            引入蘇軾〈定風波〉「也無風雨也無晴」的曠達，以及歸有光〈項脊軒志〉「庭有枇杷樹」的深情追憶，比較中西文本如何面對失落與記憶。
+          </div>
+          <div class="lesson-box">
+            <h4>80-100 分｜寫作引導與架構實作</h4>
+            針對國寫「情意題」進行審題拆解，示範如何將「抽象情緒」轉化為「具體畫面與空間意象」，並讓學生完成個人寫作大綱。
+          </div>
+        </div>
+      </div>
+
+      <!-- 五、各年段按鈕切換教學設計 -->
+      <div class="card span-12">
+        <h2>五、各年段按鈕切換教學設計</h2>
+        <div id="tabs">
+          <div class="tabs-nav" style="margin-bottom:10px;">
+            <button class="tab-btn active" onclick="switchTab(0, this)">國一｜情緒擬人與自我探索</button>
+            <button class="tab-btn" onclick="switchTab(1, this)">國二｜同理陪伴與細節刻畫</button>
+            <button class="tab-btn" onclick="switchTab(2, this)">國三｜接納失落與雙色記憶</button>
+          </div>
+          <div class="tabs-nav">
+            <button class="tab-btn" onclick="switchTab(3, this)">高一｜空間記憶與告別儀式</button>
+            <button class="tab-btn" onclick="switchTab(4, this)">高二｜知性思辨與正能量反思</button>
+            <button class="tab-btn" onclick="switchTab(5, this)">高三｜學測國寫意象與昇華</button>
+          </div>
+        </div>
+
+        <!-- 國一 -->
+        <div class="tab-panel active">
+          <h3>國一教學設計：情緒擬人與自我探索</h3>
+          <ul class="clean-list">
+            <li><strong>【教學重點】</strong>認識基本情緒詞彙與功能，學習用「擬人法」與「具體物件」描寫無形的內心感受。</li>
+            <li><strong>【適合提問/討論議題】</strong>你的大腦總部裡，平常是哪一位情緒主角最常搶著按按鈕？為什麼？</li>
+            <li><strong>【活動設計】</strong>「繪製我的個性島嶼」——發下學習單，請學生畫出屬於自己的三座個性島嶼，並說明島上的建築與守護神。</li>
+            <li><strong>【寫作任務】</strong>題目《我心中的控制台》，描寫一次令你印象深刻的情緒風暴（如考試失利或與朋友吵架），具象化內心小人的對話。</li>
+            <li><strong>【寫作的大綱】</strong>一、事件緣起（風暴前夕的平靜）；二、控制台失控（怒怒、驚驚與憂憂的爭吵細節）；三、轉折與平息（誰接管了控制台？）；四、成長體悟（風暴過後的風景）。</li>
+          </ul>
+          <div class="writing-box">
+            <strong>✨ 寫作可用的美文佳句：</strong>「情緒就像天氣，沒有永遠的晴空萬里，偶爾的雷陣雨，是為了洗淨心靈的塵埃。」
+          </div>
+        </div>
+
+        <!-- 國二 -->
+        <div class="tab-panel">
+          <h3>國二教學設計：同理陪伴與細節刻畫</h3>
+          <ul class="clean-list">
+            <li><strong>【教學重點】</strong>理解「同理心」的運作機制（比較樂樂的「加油打氣」與憂憂的「靜靜陪伴」），學習敘事中的細節刻畫。</li>
+            <li><strong>【適合提問/討論議題】</strong>當朋友傷心時，像樂樂一樣「逗他笑」比較好，還是像憂憂一樣「陪他哭」比較有效？</li>
+            <li><strong>【活動設計】</strong>「安慰語錄大改造」——將日常中常見的無效安慰（如：別想太多、這沒什麼），改寫成具有憂憂式同理心的溫暖回應。</li>
+            <li><strong>【寫作任務】</strong>題目《那一刻，我讀懂了你的眼淚》，書寫一次陪伴親友或被他人溫柔接住的真實經歷。</li>
+            <li><strong>【寫作的大綱】</strong>一、對方陷入低潮的場景描寫；二、自己最初笨拙的「樂樂式」安慰；三、放下說教、選擇傾聽的轉折；四、眼淚背後所連結的深厚情誼。</li>
+          </ul>
+          <div class="writing-box">
+            <strong>✨ 寫作可用的美文佳句：</strong>「真正的安慰，不是強行把人拉出黑暗，而是走進黑暗裡，點亮一盞微光陪他坐一會兒。」
+          </div>
+        </div>
+
+        <!-- 國三 -->
+        <div class="tab-panel">
+          <h3>國三教學設計：接納失落與雙色記憶</h3>
+          <ul class="clean-list">
+            <li><strong>【教學重點】</strong>面對會考壓力與青春期自我認同的焦慮，學習接納「不完美」與「失落感」，鍛鍊結構嚴謹的抒情記敘文。</li>
+            <li><strong>【適合提問/討論議題】</strong>升學壓力下，我們常被迫壓抑「憂憂」與「怕怕」，假裝堅強會帶來什麼後果？</li>
+            <li><strong>【活動設計】</strong>「記憶膠囊封存計畫」——寫下一顆自己最想珍藏的「雙色記憶球」（既有挫折又有收穫的經驗），小組分享。</li>
+            <li><strong>【寫作任務】</strong>題目《藍黃交織的記憶》，書寫一段曾經以為是失敗或遺憾，回首卻發現蘊含成長養分的經歷。</li>
+            <li><strong>【寫作的大綱】</strong>一、記憶球的色彩意象破題；二、事件當下的藍色憂鬱與挫敗感；三、時間沉澱後浮現的金色光芒；四、接納雙色記憶的生命成熟。</li>
+          </ul>
+          <div class="writing-box">
+            <strong>✨ 寫作可用的美文佳句：</strong>「成長從來不是把悲傷抹去，而是學會在眼淚與微笑的交界處，看見更立體的自己。」
+          </div>
+        </div>
+
+        <!-- 高一 -->
+        <div class="tab-panel">
+          <h3>高一教學設計：空間記憶與告別儀式</h3>
+          <ul class="clean-list">
+            <li><strong>【教學重點】</strong>結合高中選文〈項脊軒志〉或〈赤壁賦〉，探討「空間、記憶與自我變遷」的關係，訓練物象託寓的寫作技巧。</li>
+            <li><strong>【適合提問/討論議題】</strong>萊莉的舊家與冰棒的消失，如何呼應我們在成長過程中必須告別的人事物？</li>
+            <li><strong>【活動設計】</strong>「心靈考古學」——分析電影中「遺忘深淵」與歸有光「庭有枇杷樹」在處理「逝去之物」上的異同。</li>
+            <li><strong>【寫作任務】</strong>題目《告別冰棒的路口》，書寫青春期告別某段純真、某個舊習慣或某位故人的儀式感。</li>
+            <li><strong>【寫作的大綱】</strong>一、引出象徵童年的「冰棒」意象；二、環境變遷與內在拉扯的過程；三、在「遺忘深淵」邊緣的放手與成全；四、帶著祝福繼續前行的自我期許。</li>
+          </ul>
+          <div class="writing-box">
+            <strong>✨ 寫作可用的美文佳句：</strong>「有些陪伴註定只能走到這裡，他們的退場不是背叛，而是為了把舞台留給更成熟的你。」
+          </div>
+        </div>
+
+        <!-- 高二 -->
+        <div class="tab-panel">
+          <h3>高二教學設計：知性思辨與正能量反思</h3>
+          <ul class="clean-list">
+            <li><strong>【教學重點】</strong>切入國寫「知性題」思辨，探討現代社會「有毒的正向思考（Toxic Positivity）」現象，練習正反合的論證結構。</li>
+            <li><strong>【適合提問/討論議題】</strong>社群媒體時代，人們只展示「金黃色記憶球」，這對青少年的心理健康造成什麼影響？</li>
+            <li><strong>【活動設計】</strong>「情緒價值辯論賽」——正方：正向樂觀是成功關鍵；反方：適度悲傷才具備深度思辨力。</li>
+            <li><strong>【寫作任務】</strong>題目《論「悲傷」的生存價值》，結合電影情節與社會觀察，寫一篇結構嚴密的知性思辨短文。</li>
+            <li><strong>【寫作的大綱】</strong>一、破題指出現代人對負面情緒的排斥；二、析論悲傷的三大功能（自我保護、喚起他人援助、深化生命體驗）；三、反思盲目樂觀的盲點；四、結論：唯有擁抱全光譜情緒，方能成就完整人格。</li>
+          </ul>
+          <div class="writing-box">
+            <strong>✨ 寫作可用的美文佳句：</strong>「拒絕悲傷的人，同時也拒絕了深刻；唯有允許眼淚流過心田，同理心的種子才能生根發芽。」
+          </div>
+        </div>
+
+        <!-- 高三 -->
+        <div class="tab-panel">
+          <h3>高三教學設計：學測國寫意象與昇華</h3>
+          <ul class="clean-list">
+            <li><strong>【教學重點】</strong>直擊學測國寫高分關鍵——「意象經營」與「哲理昇華」，將大眾文化文本轉化為具文學厚度的考場佳作。</li>
+            <li><strong>【適合提問/討論議題】</strong>當「控制台變灰（情感麻木）」成為現代人的文明病，文學與藝術如何幫助我們重新找回感受力？</li>
+            <li><strong>【活動設計】</strong>「學測國寫審題實戰」——模擬大考情意題，練習在 15 分鐘內完成審題、立意、選材與首尾段撰寫。</li>
+            <li><strong>【寫作任務】</strong>題目《心靈的裂縫與微光》，融合《腦筋急轉彎》核心概念與個人生命經驗，展現從迷惘到自覺的思辨軌跡。</li>
+            <li><strong>【寫作的大綱】</strong>一、以「個性島嶼崩塌」隱喻生命中的危機時刻；二、描寫在迷宮中盲目尋找出口的焦慮；三、停下腳步凝視傷口，發現「憂憂」帶來的轉機；四、昇華至對生命韌性的哲學體悟（裂縫是光照進來的地方）。</li>
+          </ul>
+          <div class="writing-box">
+            <strong>✨ 寫作可用的美文佳句：</strong>「所有的崩塌都是為了重建，當我們不再與脆弱為敵，心靈的廢墟上便會開出溫柔的花。」
+          </div>
+        </div>
+      </div>
+
+      <!-- 六、學生版學習單題型建議 -->
+      <div class="card span-6">
+        <h2>六、學生版學習單題型建議</h2>
+        <ul class="clean-list">
+          <li><strong>（一）選擇題（3題）：</strong>
+            <br>1. 萊莉決定偷拿信用卡離家出走時，控制台呈現「灰色且失去反應」，這象徵了什麼心理現象？（答案：情感麻木與自我封閉）
+            <br>2. 關於「憂憂」的功能演變，何者錯誤？（答案：誤認她最後獨自接管控制台使萊莉永遠抑鬱）
+            <br>3. 冰棒在遺忘深淵跳下車成全樂樂，主要象徵什麼？（答案：童年純真的告別與成長的代價）
+          </li>
+          <li><strong>（二）填充與推理（2題）：</strong>
+            <br>1. 萊莉的核心記憶原本全是【金黃】色，經歷搬家失落與家人擁抱後，誕生了第一顆【藍黃】交織的核心記憶球。
+            <br>2. 推理題：片尾控制台多了一個寫著「青春期（Puberty）」的紅色警報按鈕，請推理這將為大腦總部帶來什麼挑戰？
+          </li>
+          <li><strong>（三）簡答題（2題）：</strong>
+            <br>1. 比較「樂樂」與「憂憂」在安慰冰棒時的不同做法，說明為何憂憂的做法更有效？
+            <br>2. 萊莉的「個性島嶼」接連崩塌後又建立新島嶼，這對你面對挫折有何啟發？
+          </li>
+        </ul>
+        <div class="writing-box">
+          <strong>（四）開放思辨題（2題）：</strong><br>
+          1. 【知性思辨】結合電影觀點，談談「適度表達悲傷與脆弱」在社群時代的重要性。<br>
+          2. 【情意書寫】寫下你成長記憶中一顆「藍黃交織」的核心記憶球與體悟。
+        </div>
+      </div>
+
+      <!-- 七、教師講義引導重點 -->
+      <div class="card span-6">
+        <h2>七、教師講義引導重點</h2>
+        <ul class="clean-list">
+          <li><strong>背景主題：</strong>從兒童「單向度快樂」邁向青少年「多維度情感整合」的心理轉型期，探討環境變遷對自我認同的衝擊。</li>
+          <li><strong>面具誕生：</strong>為了符合父母期待（「當個快樂的小女孩」），萊莉戴上微笑面具，壓抑真實的失落與憤怒，導致內在自我分裂。</li>
+          <li><strong>崩潰邊緣：</strong>壓抑到極限後，怒怒、厭厭、怕怕接管控制台卻引發連鎖災難，個性島嶼崩塌，控制台陷入「灰色麻木」（情感凍結）。</li>
+          <li><strong>真相救贖：</strong>樂樂在遺忘深淵看見記憶的雙面性——榮耀背後曾有淚水。唯有卸下面具、允許悲傷流動，才能獲得真正的理解與救贖。</li>
+          <li><strong>板書關鍵字：</strong><code>單色純粹 → 灰色麻木 → 雙色整合</code>、<code>有毒正能量</code>、<code>同理心 vs. 同情心</code>、<code>告別與重建</code></li>
+        </ul>
+        <blockquote class="quote" style="margin-top:16px;">
+          「我們總以為長大是學會控制眼淚，看了《腦筋急轉彎》才明白，真正的成熟，是允許每一種情緒在心裡擁有合法的座位。」
+        </blockquote>
+      </div>
+
+      <!-- 八、延伸閱讀與跨文本資料 -->
+      <div class="card span-12">
+        <h2>八、延伸閱讀與跨文本資料</h2>
+        <div class="resource-list">
+          <div class="resource-item">
+            <div><strong>蘇軾〈定風波〉（莫聽穿林打葉聲）：</strong>探討面對人生驟雨（環境劇變）時，從「狼狽」到「也無風雨也無晴」的心理調適與情感超越。</div>
+          </div>
+          <div class="resource-item">
+            <div><strong>歸有光〈項脊軒志〉：</strong>透過老屋修葺與庭中枇杷樹的書寫，對照《腦筋急轉彎》中「空間記憶」與「物是人非」的深沉哀愁。</div>
+          </div>
+          <div class="resource-item">
+            <div><strong>蘇珊．大衛（Susan David）《情緒靈敏力》（Emotional Agility）：</strong>心理學跨領域閱讀，解析為何「接納負面情緒」而非「強迫樂觀」，才是現代人心理韌性的核心。</div>
+          </div>
+          <div class="resource-item">
+            <div><strong>布芮尼．布朗（Brené Brown）《脆弱的力量》（Daring Greatly）：</strong>探討「脆弱」並非軟弱，而是勇氣、同理心與人際真實連結的發源地，完美呼應「憂憂」的角色價值。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 九、相關影片連結 -->
+      <div class="card span-12">
+        <h2>九、相關影片連結</h2>
+        <div class="video-grid">
+          <div class="video-card">
+            <h3>【心理學解析】為什麼《腦筋急轉彎》能治癒無數大人？</h3>
+            <p style="font-size:14px;color:var(--muted);">深入剖析皮克斯如何將腦科學與依附理論轉化為動人故事（中文字幕）。</p>
+            <a href="https://www.youtube.com/results?search_query=腦筋急轉彎+心理學解析" target="_blank">觀看影片 →</a>
+          </div>
+          <div class="video-card">
+            <h3>【中文字幕】Brené Brown 談同理心與同情心的差異</h3>
+            <p style="font-size:14px;color:var(--muted);">用可愛動畫完美詮釋「憂憂式陪伴」與「樂樂式安慰」的本質區別。</p>
+            <a href="https://www.youtube.com/results?search_query=Brene+Brown+Empathy+中文字幕" target="_blank">觀看影片 →</a>
+          </div>
+          <div class="video-card">
+            <h3>【電影金句賞析】再見了，冰棒！獻給長大後的大人</h3>
+            <p style="font-size:14px;color:var(--muted);">重溫遺忘深淵經典片段，解析童年純真退場的文學隱喻。</p>
+            <a href="https://www.youtube.com/results?search_query=腦筋急轉彎+冰棒+解析" target="_blank">觀看影片 →</a>
+          </div>
+          <div class="video-card">
+            <h3>【TED演講中字】Susan David：情緒勇氣的禮物</h3>
+            <p style="font-size:14px;color:var(--muted);">心理學家分享如何擺脫「有毒正能量」，與悲傷和平共處。</p>
+            <a href="https://www.youtube.com/results?search_query=Susan+David+TED+中文字幕" target="_blank">觀看影片 →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 十、國寫與課堂討論題庫 -->
+      <div class="card span-12">
+        <h2>十、國寫與課堂討論題庫</h2>
+        <div class="lesson-grid">
+          <div class="lesson-box">
+            <h4>💖 情意題方向（3題）</h4>
+            <ul class="mini-list" style="margin-bottom:0;">
+              <li><strong>《心靈的調色盤》：</strong>書寫從抗拒負面情緒到與之和解的故事。</li>
+              <li><strong>《留在遺忘深淵的禮物》：</strong>書寫成長路上不得不放手的人事物與印記。</li>
+              <li><strong>《當眼淚落下時》：</strong>書寫一次「眼淚」帶給你的勇氣與療癒體悟。</li>
+            </ul>
+          </div>
+          <div class="lesson-box">
+            <h4>🧠 知性題方向（3題）</h4>
+            <ul class="mini-list" style="margin-bottom:0;">
+              <li><strong>《論「負面情緒」的價值》：</strong>論述悲傷、憤怒在成長中的正面意義。</li>
+              <li><strong>《安慰的藝術：傾聽與建議》：</strong>分析「樂樂式建議」與「憂憂式傾聽」的利弊。</li>
+              <li><strong>《社群時代的「快樂面具」》：</strong>省思現代人是否正在失去表達脆弱的能力。</li>
+            </ul>
+          </div>
+          <div class="lesson-box">
+            <h4>💬 課堂討論題（3題）</h4>
+            <ul class="mini-list" style="margin-bottom:0;">
+              <li>若科技能永久消除「憂憂」與「怕怕」，人類社會會更美好還是更危險？</li>
+              <li>「怒怒」、「厭厭」與「怕怕」各自保護了人類的什麼生存機制？</li>
+              <li>「大人的控制台」與「小孩的控制台」最大的不同是什麼？</li>
+            </ul>
+          </div>
+          <div class="lesson-box">
+            <h4>✍️ 範文賞析提醒</h4>
+            <ul class="mini-list" style="margin-bottom:0;">
+              <li><strong>避免口號式抒情：</strong>切忌空喊「要學會接納悲傷」，應透過具體動作、場景與感官摹寫傳遞情感。</li>
+              <li><strong>善用對比與轉折：</strong>先寫極力掩飾脆弱，再透過具體事件看見悲傷背後的溫柔力量，展現思辨層次。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 十一、課堂結語 -->
+      <div class="card span-12">
+        <h2>十一、課堂結語</h2>
+        <blockquote class="quote">
+          長大之後，我們都曾試圖把自己活成一顆純粹金黃的記憶球，在人前微笑、在夜裡拭淚，以為只要把「憂憂」關在門外，生活就能永遠風和日麗。然而，《腦筋急轉彎》溫柔地提醒了我們：那些曾經以為會將我們擊垮的崩塌與眼淚，其實都是心靈擴建工程的必經之路。願你們在未來的每一場生命風雨裡，都能允許自己偶爾脆弱，勇敢擁抱每一顆藍黃交織的記憶，因為正是這些不完美的色彩，拼湊出了獨一無二、深刻而動人的你。
+        </blockquote>
+        <div class="pill-wrap">
+          <span class="pill">#情緒整合</span>
+          <span class="pill">#脆弱的力量</span>
+          <span class="pill">#藍黃雙色記憶球</span>
+          <span class="pill">#有毒正能量</span>
+          <span class="pill">#同理心陪伴</span>
+          <span class="pill">#成長與告別</span>
+          <span class="pill">#國寫情意思辨</span>
+          <span class="pill">#跨媒介閱讀</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:28px;text-align:right;">
+      <a href="index.html" class="back-link">← 回到單元總覽</a>
+    </div>
+  </div>
+
+  <script>
+    // 年段切換腳本
+    function switchTab(index, btnElement) {
+      const card = btnElement.closest('.card');
+      const btns = card.querySelectorAll('.tab-btn');
+      const panels = card.querySelectorAll('.tab-panel');
+      
+      btns.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      
+      btnElement.classList.add('active');
+      panels[index].classList.add('active');
+    }
+  </script></body></html>
